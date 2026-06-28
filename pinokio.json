@@ -1,0 +1,8 @@
+{
+  "title": "Irodori-TTS",
+  "description": "Irodori-TTS is a Flow Matching-based Text-to-Speech Model with Emoji-driven Style Control ",
+  "plugin": {
+    "menu": []
+  },
+  "icon": "icon.jpg"
+}
