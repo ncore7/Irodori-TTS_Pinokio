@@ -1,0 +1,31 @@
+{
+  "daemon": true,
+  "run": [
+    {
+      "method": "shell.run",
+      "params": {
+        "path": "app",
+        "venv": "venv",
+        "chain": true,
+        "env": {},
+        "input": null,
+        "message": [
+          "uv run --no-sync python gradio_app_voicedesign.py --server-name 127.0.0.1 --server-port 7861"
+        ],
+        "on": [
+          {
+            "event": "/http://\\S+/",
+            "done": true
+          }
+        ]
+      }
+    },
+    {
+      "when": "{{input && input.event && Array.isArray(input.event) && input.event.length > 0}}",
+      "method": "local.set",
+      "params": {
+        "url": "{{input.event[0]}}"
+      }
+    }
+  ]
+}
