@@ -38,7 +38,8 @@ module.exports = {
     let installed = info.exists("app/venv")
     let running = {
       install: info.running("install.json"),
-      start: info.running("start.json"),
+      std: info.running("start.json"),
+      vd: info.running("start_voicedesign.json"),
       update: info.running("update.js"),
       reset: info.running("reset.js"),
     }
@@ -50,7 +51,7 @@ module.exports = {
         href: "install.json",
       }]
     } else if (installed) {
-      if (running.start) {
+      if (running.std) {
         let local = info.local("start.json")
         if (local && local.url) {
           return [{
@@ -69,6 +70,27 @@ module.exports = {
             icon: 'fa-solid fa-terminal',
             text: "Terminal",
             href: "start.json",
+          }]
+        }
+      } else if (running.vd) {
+        let local = info.local("start_voicedesign.json")
+        if (local && local.url) {
+          return [{
+            default: true,
+            icon: "fa-solid fa-rocket",
+            text: "Open Web UI (VoiceDesign)",
+            href: local.url,
+          }, {
+            icon: 'fa-solid fa-terminal',
+            text: "Terminal (VoiceDesign)",
+            href: "start_voicedesign.json",
+          }]
+        } else {
+          return [{
+            default: true,
+            icon: 'fa-solid fa-terminal',
+            text: "Terminal (VoiceDesign)",
+            href: "start_voicedesign.json",
           }]
         }
       } else if (running.update) {
@@ -91,6 +113,10 @@ module.exports = {
           icon: "fa-solid fa-power-off",
           text: "Start",
           href: "start.json",
+        }, {
+          icon: "fa-solid fa-power-off",
+          text: "Start (VoiceDesign)",
+          href: "start_voicedesign.json",
         }, {
           icon: "fa-solid fa-plug",
           text: "Update",
